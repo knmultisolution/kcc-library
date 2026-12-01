@@ -258,7 +258,7 @@ dialog{max-height:90vh;overflow:auto}
   <section id="v-admin" class="panel" hidden>
     <h2>Librarian desk</h2>
     <select id="deskJump" aria-label="Go to"></select>
-    <div class="desk"><aside class="deskNav" id="tabs"><div class="grp"><h4>Overview</h4><button class="tab on" data-tab="dash"><i>📊</i><span>Dashboard</span></button></div><div class="grp"><h4>Daily work</h4><button class="tab" data-tab="scan"><i>📷</i><span>Scan</span></button><button class="tab" data-tab="overdue"><i>⏰</i><span>Overdue</span></button><button class="tab" data-tab="resv"><i>📌</i><span>Reservations</span></button><button class="tab" data-tab="requests"><i>💬</i><span>Requests</span></button><button class="tab" data-tab="signups"><i>🆕</i><span>Sign-ups</span></button></div><div class="grp"><h4>Books</h4><button class="tab" data-tab="add"><i>➕</i><span>Add a book</span></button><button class="tab" data-tab="import"><i>📥</i><span>Import Excel</span></button><button class="tab" data-tab="cats"><i>🏷️</i><span>Categories</span></button><button class="tab" data-tab="dups"><i>👯</i><span>Duplicates</span></button><button class="tab" data-tab="stock"><i>📋</i><span>Stock check</span></button><button class="tab" data-tab="papers"><i>📄</i><span>Papers</span></button></div><div class="grp"><h4>Members</h4><button class="tab" data-tab="members"><i>👥</i><span>Members</span></button><button class="tab" data-tab="promote"><i>🎓</i><span>Promote classes</span></button><button class="tab" data-tab="print"><i>🖨️</i><span>Print cards</span></button></div><div class="grp"><h4>Reports</h4><button class="tab" data-tab="reports"><i>📈</i><span>Reports</span></button><button class="tab" data-tab="history"><i>🕘</i><span>History</span></button><button class="tab" data-tab="audit"><i>📝</i><span>Activity</span></button></div><div class="grp"><h4>Setup</h4><button class="tab" data-tab="notices"><i>📢</i><span>Notices</span></button><button class="tab" data-tab="holidays"><i>🗓️</i><span>Holidays</span></button><button class="tab" data-tab="settings"><i>⚙️</i><span>Settings</span></button><button class="tab" data-tab="trash"><i>🗑️</i><span>Recycle bin</span></button><button class="tab" data-tab="restore"><i>♻️</i><span>Restore</span></button></div></aside>
+    <div class="desk"><aside class="deskNav" id="tabs"><div class="grp"><h4>Overview</h4><button class="tab on" data-tab="dash"><i>📊</i><span>Dashboard</span></button></div><div class="grp"><h4>Daily work</h4><button class="tab" data-tab="scan"><i>📷</i><span>Scan</span></button><button class="tab" data-tab="overdue"><i>⏰</i><span>Overdue</span></button><button class="tab" data-tab="resv"><i>📌</i><span>Reservations</span></button><button class="tab" data-tab="requests"><i>💬</i><span>Requests</span></button><button class="tab" data-tab="signups"><i>🆕</i><span>Sign-ups</span></button></div><div class="grp"><h4>Books</h4><button class="tab" data-tab="add"><i>➕</i><span>Add a book</span></button><button class="tab" data-tab="import"><i>📥</i><span>Import Excel</span></button><button class="tab" data-tab="cats"><i>🏷️</i><span>Categories</span></button><button class="tab" data-tab="dups"><i>👯</i><span>Duplicates</span></button><button class="tab" data-tab="stock"><i>📋</i><span>Stock check</span></button><button class="tab" data-tab="papers"><i>📄</i><span>Papers</span></button></div><div class="grp"><h4>Members</h4><button class="tab" data-tab="students"><i>🎒</i><span>Student list</span></button><button class="tab" data-tab="members"><i>👥</i><span>Members</span></button><button class="tab" data-tab="promote"><i>🎓</i><span>Promote classes</span></button><button class="tab" data-tab="print"><i>🖨️</i><span>Print cards</span></button></div><div class="grp"><h4>Reports</h4><button class="tab" data-tab="reports"><i>📈</i><span>Reports</span></button><button class="tab" data-tab="history"><i>🕘</i><span>History</span></button><button class="tab" data-tab="audit"><i>📝</i><span>Activity</span></button></div><div class="grp"><h4>Setup</h4><button class="tab" data-tab="notices"><i>📢</i><span>Notices</span></button><button class="tab" data-tab="holidays"><i>🗓️</i><span>Holidays</span></button><button class="tab" data-tab="settings"><i>⚙️</i><span>Settings</span></button><button class="tab" data-tab="trash"><i>🗑️</i><span>Recycle bin</span></button><button class="tab" data-tab="restore"><i>♻️</i><span>Restore</span></button></div></aside>
     <div class="deskMain"><div class="deskHead"><h3 id="deskTitle">Dashboard</h3><p id="deskHint"></p></div>
     <div id="t-dash">
       <div class="quick">
@@ -315,6 +315,7 @@ dialog{max-height:90vh;overflow:auto}
       <div id="holList" style="margin-top:16px"></div>
     </div>
     <div id="t-promote" hidden></div>
+    <div id="t-students" hidden></div>
     <div id="t-signups" hidden></div>
     <div id="t-restore" hidden>
       <p style="color:var(--mute);margin-top:0">Choose a backup file made with <b>Download backup (Excel)</b>. Only the missing books, members and loans are added back. Nothing is deleted or overwritten. Restored members use their Member ID as the password.</p>
@@ -653,7 +654,7 @@ $$('.tab').forEach(b => b.onclick = () => {
 });
 function loadTab(tab) {
   deskHeader(tab);
-  ['dash', 'add', 'members', 'requests', 'overdue', 'history', 'import', 'scan', 'resv', 'reports', 'audit', 'print', 'papers', 'stock', 'dups', 'notices', 'cats', 'trash', 'settings', 'holidays', 'promote', 'signups', 'restore'].forEach(t => $('#t-' + t).hidden = t !== tab);
+  ['dash', 'add', 'members', 'requests', 'overdue', 'history', 'import', 'scan', 'resv', 'reports', 'audit', 'print', 'papers', 'stock', 'dups', 'notices', 'cats', 'trash', 'settings', 'holidays', 'promote', 'signups', 'restore', 'students'].forEach(t => $('#t-' + t).hidden = t !== tab);
   if (tab === 'dash') run(async () => {
     const d = await api('/api/stats'), n = x => Number(x).toLocaleString();
     const card = (v, l, c = '') => `<div class="stat ${c}"><b>${n(v)}</b><span>${l}</span></div>`;
@@ -668,6 +669,7 @@ function loadTab(tab) {
     const r = await api('/api/signups');
     $('#t-signups').innerHTML = r.map(x => `<div class="row" style="grid-template-columns:1.4fr 1fr auto"><div><b>${esc(x.name)}</b><span class="m">${esc(x.class_name || '')} &nbsp;·&nbsp; ${esc(x.phone || '')} &nbsp;·&nbsp; ${esc(x.email || '')}</span></div><div class="cat m">${esc(String(x.created_at).slice(0, 10))}</div><div class="acts"><button class="btn p" data-act="approveSignup" data-id="${x.id}">Approve</button><button class="btn d" data-act="rejectSignup" data-id="${x.id}">Reject</button></div></div>`).join('') || '<div class="empty">No sign-up requests.</div>';
   });
+  if (tab === 'students') renderStudents();
   if (tab === 'promote') run(async () => {
     const m = await api('/api/members'), c = {};
     m.filter(x => x.status !== 'Inactive' && x.class_name).forEach(x => c[x.class_name] = (c[x.class_name] || 0) + 1);
@@ -874,6 +876,84 @@ actions.doMemImport = () => run(async () => {
   $('#memPreview').innerHTML = `<b>${memRows.length} members saved.</b>`; $('#memFile').value = ''; memRows = []; loadTab('members');
 });
 
+// ---- Student list: upload all students once, tick who becomes a member ----
+let stuAll = [], stuSel = new Set(), stuUp = [], stuQ = '', stuClass = '', stuShow = 'new';
+async function renderStudents() {
+  const box = $('#t-students');
+  if (!box.dataset.ready) {
+    box.dataset.ready = 1;
+    box.innerHTML = `<p style="color:var(--mute);margin-top:0">1. Upload the Excel of <b>all students</b> (Index No, Name, Class, Phone). 2. Tick the students who joined the library. 3. Press <b>Make members</b>.</p>
+      <div class="panel" style="padding:14px;margin-bottom:16px"><label>Excel file with all students<input type="file" id="stuFile" accept=".xlsx,.xls,.csv"></label><div id="stuPreview" style="margin-top:10px"></div></div>
+      <div class="g2" style="margin-bottom:10px">
+        <label>Search<input id="stuQ" placeholder="Name or index no"></label>
+        <label>Class<select id="stuClass"></select></label>
+        <label>Show<select id="stuShow"><option value="new">Not members yet</option><option value="all">Everyone</option><option value="mem">Members only</option></select></label>
+      </div>
+      <div id="stuBar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px"></div>
+      <div id="stuList"></div>`;
+    $('#stuFile').onchange = readStudentFile;
+    $('#stuQ').oninput = e => { stuQ = e.target.value.trim().toLowerCase(); drawStudents(); };
+    $('#stuClass').onchange = e => { stuClass = e.target.value; drawStudents(); };
+    $('#stuShow').onchange = e => { stuShow = e.target.value; drawStudents(); };
+    $('#stuList').addEventListener('change', e => {
+      const t = e.target; if (!t.dataset.sid) return;
+      t.checked ? stuSel.add(t.dataset.sid) : stuSel.delete(t.dataset.sid); drawStuBar();
+    });
+  }
+  await run(async () => { stuAll = await api('/api/students'); stuSel = new Set(); });
+  const cls = [...new Set(stuAll.map(x => x.class_name).filter(Boolean))].sort();
+  $('#stuClass').innerHTML = '<option value="">All classes</option>' + cls.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#stuClass').value = stuClass; drawStudents();
+}
+function stuFiltered() {
+  return stuAll.filter(x => (!stuClass || x.class_name === stuClass) && (stuShow === 'all' || (stuShow === 'mem') === !!x.is_member)
+    && (!stuQ || x.name.toLowerCase().includes(stuQ) || x.id.toLowerCase().includes(stuQ)));
+}
+function drawStuBar() {
+  const f = stuFiltered().filter(x => !x.is_member);
+  $('#stuBar').innerHTML = `<span class="m"><b>${stuAll.length}</b> students · <b>${stuAll.filter(x => x.is_member).length}</b> members · <b>${stuSel.size}</b> ticked</span>
+    <button class="btn" data-act="stuTickAll">Tick all ${f.length} shown</button>
+    <button class="btn" data-act="stuUntick">Clear ticks</button>
+    <button class="btn p" data-act="stuMake" ${stuSel.size ? '' : 'disabled'}>Make ${stuSel.size} members</button>`;
+}
+function drawStudents() {
+  const f = stuFiltered(), LIM = 300;
+  drawStuBar();
+  $('#stuList').innerHTML = f.length
+    ? f.slice(0, LIM).map(x => `<label class="row" style="grid-template-columns:34px 1fr auto auto;cursor:pointer"><input type="checkbox" data-sid="${esc(x.id)}" ${x.is_member ? 'disabled' : ''} ${stuSel.has(x.id) ? 'checked' : ''}><div><b>${esc(x.name)}</b><span class="m">${esc(x.id)}</span></div><div class="m">${esc(x.class_name)}</div><div>${x.is_member ? '<span class="chip a">Member</span>' : ''}</div></label>`).join('')
+      + (f.length > LIM ? `<div class="empty">Showing first ${LIM} of ${f.length}. Use Search or Class to narrow down.</div>` : '')
+    : '<div class="empty">No students here. Upload the Excel above, or change the filters.</div>';
+}
+async function readStudentFile(e) {
+  await run(async () => {
+    const f = e.target.files[0]; if (!f) return;
+    const wb = XLSX.read(await f.arrayBuffer());
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    const head = (rows[0] || []).map(x => String(x).trim().toLowerCase());
+    let idx = {}; for (const k in MALIAS) idx[k] = head.findIndex(x => MALIAS[k].includes(x));
+    let body = rows.slice(1);
+    if (idx.id < 0 || idx.name < 0) { idx = { id: 0, name: 1, class_name: 2, phone: 3 }; body = rows; }
+    const get = (r, k) => idx[k] >= 0 ? String(r[idx[k]] ?? '').trim() : '';
+    stuUp = body.map(r => ({ id: get(r, 'id'), name: get(r, 'name'), class_name: get(r, 'class_name'), phone: get(r, 'phone') })).filter(r => r.id && r.name);
+    $('#stuPreview').innerHTML = stuUp.length
+      ? `<b>${stuUp.length} students found.</b> <button class="btn p" data-act="stuSave">Save ${stuUp.length} students</button>`
+      : '<div class="empty">Nothing found. Each row needs an Index No and a Name.</div>';
+  });
+}
+Object.assign(actions, {
+  stuSave: () => run(async () => {
+    for (let i = 0; i < stuUp.length; i += 200) { await api('/api/students/bulk', 'POST', { students: stuUp.slice(i, i + 200) }); $('#stuPreview').innerHTML = `<b>Saving... ${Math.min(i + 200, stuUp.length)} / ${stuUp.length}</b>`; }
+    $('#stuPreview').innerHTML = `<b>${stuUp.length} students saved.</b>`; $('#stuFile').value = ''; stuUp = []; renderStudents();
+  }),
+  stuTickAll: () => { stuFiltered().filter(x => !x.is_member).forEach(x => stuSel.add(x.id)); drawStudents(); },
+  stuUntick: () => { stuSel.clear(); drawStudents(); },
+  stuMake: () => stuSel.size && confirm(`Make ${stuSel.size} students library members?`) && run(async () => {
+    const ids = [...stuSel];
+    for (let i = 0; i < ids.length; i += 200) await api('/api/students/make-members', 'POST', { ids: ids.slice(i, i + 200) });
+    toast(`${ids.length} members added.`); await renderStudents();
+  })
+});
+
 // ---- reviews, saved books, readers ----
 function loadReaders() {
   run(async () => {
@@ -901,7 +981,7 @@ Object.assign(actions, {
 });
 
 // ---- Librarian desk: title, jump menu, badges ----
-const HINTS = {"dash": "Today at a glance.", "scan": "Scan a book and a member card to issue or return.", "overdue": "Books that are late. Send reminders and print letters.", "resv": "Members waiting for a book that is out.", "requests": "Books members would like the library to buy.", "signups": "New members waiting for approval.", "add": "Add one book to the catalogue.", "import": "Add many books at once from an Excel file.", "cats": "Fix category names or merge categories.", "dups": "Titles that appear more than once.", "stock": "Count the shelves and find missing books.", "papers": "Past papers and notes for students.", "members": "Add, edit and import members.", "promote": "Move classes up at the end of the year.", "print": "Print ID cards, book labels and the QR poster.", "reports": "Charts and lists about library use.", "history": "Every loan, with return dates.", "audit": "Who did what, and when.", "notices": "Messages shown at the top of the catalogue.", "holidays": "School holidays. Due dates skip these days.", "settings": "Fine amount, borrowing limits and reading goal.", "trash": "Deleted books and members. Restore them here.", "restore": "Put back data from a backup file."};
+const HINTS = {"students": "Upload every student once, then tick who should become a library member.", "dash": "Today at a glance.", "scan": "Scan a book and a member card to issue or return.", "overdue": "Books that are late. Send reminders and print letters.", "resv": "Members waiting for a book that is out.", "requests": "Books members would like the library to buy.", "signups": "New members waiting for approval.", "add": "Add one book to the catalogue.", "import": "Add many books at once from an Excel file.", "cats": "Fix category names or merge categories.", "dups": "Titles that appear more than once.", "stock": "Count the shelves and find missing books.", "papers": "Past papers and notes for students.", "members": "Add, edit and import members.", "promote": "Move classes up at the end of the year.", "print": "Print ID cards, book labels and the QR poster.", "reports": "Charts and lists about library use.", "history": "Every loan, with return dates.", "audit": "Who did what, and when.", "notices": "Messages shown at the top of the catalogue.", "holidays": "School holidays. Due dates skip these days.", "settings": "Fine amount, borrowing limits and reading goal.", "trash": "Deleted books and members. Restore them here.", "restore": "Put back data from a backup file."};
 function deskHeader(tab) {
   const sp = document.querySelector(`.tab[data-tab="${tab}"] span`);
   $('#deskTitle').textContent = sp ? sp.textContent : '';
