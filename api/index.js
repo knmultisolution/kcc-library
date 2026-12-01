@@ -283,6 +283,34 @@ app.post('/api/members/bulk', auth('admin'), h(async (req, res) => {
   res.json({ added: rows.length });
 }));
 
+// ---- student list (tick to make members) ----
+app.get('/api/students', auth('admin'), h(async (_req, res) => {
+  let all = [], from = 0;                       // Supabase returns max 1000 rows per call
+  for (;;) {
+    const part = await q(db.from('students').select('*').order('class_name').order('name').range(from, from + 999));
+    all = all.concat(part); if (part.length < 1000) break; from += 1000;
+  }
+  res.json(all);
+}));
+
+app.post('/api/students/bulk', auth('admin'), h(async (req, res) => {
+  const rows = (req.body.students || []).filter(s => s.id && s.name)
+    .map(s => ({ id: String(s.id).trim(), name: String(s.name).trim(), class_name: s.class_name || '', phone: s.phone || '' }));
+  if (rows.length) await q(db.from('students').upsert(rows, { onConflict: 'id', ignoreDuplicates: false }));
+  res.json({ ok: true, count: rows.length });
+}));
+
+app.post('/api/students/make-members', auth('admin'), h(async (req, res) => {
+  const ids = req.body.ids || [];
+  const st = await q(db.from('students').select('*').in('id', ids));
+  const rows = st.map(s => ({ id: s.id, name: s.name, phone: s.phone || '', class_name: s.class_name || '', role: 'Student', status: 'Active' }));
+  if (rows.length) {
+    await q(db.from('members').upsert(rows, { onConflict: 'id', ignoreDuplicates: true })); // existing members stay untouched
+    await q(db.from('students').update({ is_member: true }).in('id', ids));
+  }
+  res.json({ ok: true, added: rows.length });
+}));
+
 app.get('/api/my', auth(), h(async (req, res) => {
   if (!req.user.id) return res.json({ open: [], past: [] });
   const rows = await q(db.from('history').select('*').eq('borrower_id', req.user.id).order('id', { ascending: false }).limit(100));
